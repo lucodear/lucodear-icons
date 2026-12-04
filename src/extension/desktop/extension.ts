@@ -1,8 +1,8 @@
 'use strict';
 
 import {
-  type ExtensionContext,
   window as codeWindow,
+  type ExtensionContext,
   env,
   workspace,
 } from 'vscode';

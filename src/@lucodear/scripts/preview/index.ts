@@ -4,11 +4,11 @@ import { green, red } from '../../../scripts/helpers/painter';
 import { createScreenshot } from '../../../scripts/helpers/screenshots';
 import { lucodearFileIcons, lucodearFolderIcons } from '../../core/icons';
 import {
-  type IconDefinition,
-  type Theme,
   getFiles,
   getFolders,
   getThemes,
+  type IconDefinition,
+  type Theme,
 } from './icon';
 
 export const htmlDoctype = '<!DOCTYPE html>';

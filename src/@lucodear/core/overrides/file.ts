@@ -1,6 +1,6 @@
 import { type FileIcons, parseByPattern } from '../../../core';
-import { atomicOverrides } from '../icons/atomic';
 import { astroOverrides } from '../icons/astro';
+import { atomicOverrides } from '../icons/atomic';
 import { beaOverrides } from '../icons/bea';
 
 /**

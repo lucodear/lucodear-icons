@@ -1,7 +1,6 @@
-import { lucodearIconGenerator } from '.';
 import {
-  type ManifestConfig,
   languageIcons,
+  type ManifestConfig,
   fileIcons as originalFileIcons,
   folderIcons as originalFolderIcons,
 } from '../../../core';
@@ -11,9 +10,10 @@ import { loadFolderIconDefinitions } from '../../../core/generator/folderGenerat
 import { loadLanguageIconDefinitions } from '../../../core/generator/languageGenerator';
 import { merge } from '../../../core/helpers/object';
 import {
-  type Manifest,
   createEmptyManifest,
+  type Manifest,
 } from '../../../core/models/manifest';
+import { lucodearIconGenerator } from '.';
 import { applyLucodearOverrides } from './override';
 
 /**

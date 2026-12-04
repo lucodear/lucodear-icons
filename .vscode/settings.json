@@ -1,4 +1,7 @@
 {
+  "files.readonlyInclude": {
+    "package-lock.json": true
+  },
   "files.exclude": {
     // 📙 » others
     ".github": true,

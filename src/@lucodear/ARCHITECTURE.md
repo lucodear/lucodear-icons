@@ -35,6 +35,7 @@ icons-lc
 ```
 
 \* The `misc` folder contains:
+
 - icons that don't fit in any of the other categories
 - replacements for icons from the main extension
 - icons that are not in the main extension but could be in the future

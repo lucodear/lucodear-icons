@@ -1,12 +1,11 @@
-import { lucodearIconsPath } from '.';
 import {
   type Config,
   type DefaultIcon,
   type FolderIcon,
   type FolderTheme,
-  type Manifest,
   highContrastColorFileEnding,
   lightColorFileEnding,
+  type Manifest,
 } from '../../../../core';
 import {
   cloneIconExtension,
@@ -19,6 +18,7 @@ import {
 } from '../../../../core/generator/folderGenerator';
 import { merge } from '../../../../core/helpers/object';
 import type { LucodearFolderIcon, LucodearFolderTheme } from '../../models';
+import { lucodearIconsPath } from '.';
 
 // TODO: implement root folder icons
 

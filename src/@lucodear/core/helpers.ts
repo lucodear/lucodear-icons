@@ -3,12 +3,12 @@ export function clone<T extends object>(obj: T): T {
   let result = obj;
   const type = {}.toString.call(obj).slice(8, -1);
   if (type === 'Set') {
-    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+    // biome-ignore lint/suspicious/noExplicitAny: generic deep-clone helper
     return new Set([...(obj as any)].map((value) => clone(value))) as T;
   }
   if (type === 'Map') {
     return new Map(
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+      // biome-ignore lint/suspicious/noExplicitAny: generic deep-clone helper
       [...(obj as any)].map((kv) => [clone(kv[0]), clone(kv[1])])
     ) as T;
   }
@@ -22,7 +22,7 @@ export function clone<T extends object>(obj: T): T {
     result = Array.isArray(obj) ? ([] as T) : ({} as T);
     for (const key in obj) {
       // include prototype properties
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+      // biome-ignore lint/suspicious/noExplicitAny: generic deep-clone helper
       (result as any)[key] = clone((obj as any)[key]);
     }
   }
@@ -30,7 +30,7 @@ export function clone<T extends object>(obj: T): T {
   return result;
 }
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+// biome-ignore lint/suspicious/noExplicitAny: generic deep-clone helper
 function getRegExpFlags(regExp: any) {
   if (typeof regExp.source.flags === 'string') {
     return regExp.source.flags;

@@ -79,7 +79,7 @@ export const astroOverrides = [
       'component/astro',
       'components/astro',
     ],
-  }
+  },
 ] as FileIcon[];
 
 export const files: LucodearFileIcon[] = [...astroPack];

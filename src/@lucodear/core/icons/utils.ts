@@ -3,17 +3,17 @@ import type { LucodearFileIcon, LucodearFolderIcon } from '../models';
 
 export type LucodearIconConfig = LucodearFileIcon | LucodearFolderIcon;
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+// biome-ignore lint/suspicious/noExplicitAny: type guard over unknown input
 const isIconPack = (p: any): p is IconPack => {
   return Object.values(IconPack).includes(p);
 };
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+// biome-ignore lint/suspicious/noExplicitAny: type guard over unknown input
 const isIconPackArray = (p: any): p is IconPack[] => {
   return Array.isArray(p) && p.every(isIconPack);
 };
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+// biome-ignore lint/suspicious/noExplicitAny: type guard over unknown input
 const isFolderIcon = (i: any): i is LucodearFolderIcon => {
   return (
     i !== undefined &&

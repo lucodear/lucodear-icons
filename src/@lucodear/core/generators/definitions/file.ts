@@ -1,10 +1,9 @@
-import { lucodearIconsPath } from '.';
 import {
   type Config,
   type FileIcon,
-  type Manifest,
   highContrastColorFileEnding,
   lightColorFileEnding,
+  type Manifest,
 } from '../../../../core';
 import { cloneIconExtension } from '../../../../core/generator/constants';
 import {
@@ -12,6 +11,7 @@ import {
   mapSpecificFileIcons,
 } from '../../../../core/generator/fileGenerator';
 import type { LucodearFileIcon, LucodearFileIcons } from '../../models';
+import { lucodearIconsPath } from '.';
 
 export const loadLucodearFileIconDefinitions = (
   fileIcons: LucodearFileIcons,

@@ -26,6 +26,11 @@ export const folders = lucodear('misc', [
     ],
   },
   {
+    // overrides upstream's folder-json with lucodear's own design
+    name: 'json',
+    folderNames: ['json', 'jsons', 'jsonc', 'jsonl'],
+  },
+  {
     name: 'calendar',
     folderNames: [
       'calendar',

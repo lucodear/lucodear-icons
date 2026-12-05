@@ -1,5 +1,8 @@
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
+// #region 🍭 » lucode
+import { join } from 'node:path';
+// #endregion
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
@@ -27,12 +30,14 @@ const checkColors = async () => {
 
     if (svgFiles.length > 0) {
       try {
-        const { stdout: linterOutput } = await execFileAsync('npx', [
-          'svg-color-linter',
+        // #region 🍭 » lucode (run the linter with node: on Windows npx is a .cmd file, which execFile can't spawn)
+        const { stdout: linterOutput } = await execFileAsync(process.execPath, [
+          join('node_modules', 'svg-color-linter', 'bin', 'cli.js'),
           '--config',
           'material-colors.yml',
           ...svgFiles,
         ]);
+        // #endregion
         console.log('Colors check output:\n\n', linterOutput);
       } catch (error: unknown) {
         // execFile rejects on non-zero exit code
@@ -47,7 +52,9 @@ const checkColors = async () => {
         if (execError.stderr) {
           console.error(execError.stderr);
         }
-        process.exit(execError.code ?? 1);
+        // #region 🍭 » lucode (spawn errors carry a string code such as 'ENOENT')
+        process.exit(typeof execError.code === 'number' ? execError.code : 1);
+        // #endregion
       }
     } else {
       console.log('No SVG files to check.');

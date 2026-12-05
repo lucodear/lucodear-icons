@@ -29,9 +29,6 @@ const OPEN_FOLDER_PATH =
 const EXCLUDED_FILES = new Set([
   'folder.svg', // Generated dynamically by generateFolderIcons with custom color
   'folder-root.svg', // Generated dynamically by generateRootFolderIcons
-  // #region 🍭 » lucode (custom 32px icon with a hand-made open variant)
-  'folder-json.svg',
-  // #endregion
 ]);
 
 /**

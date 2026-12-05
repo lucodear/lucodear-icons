@@ -40,10 +40,6 @@ const EXCLUDED_FILES = new Set([
   'folder-open.svg',
   'folder-root.svg',
   'folder-root-open.svg',
-  // #region 🍭 » lucode (custom 32px icons, not yet migrated to the 16px structure)
-  'folder-json.svg',
-  'folder-json-open.svg',
-  // #endregion
 ]);
 
 interface ValidationError {

@@ -15,12 +15,10 @@ const rustDefault = lucodear('rust', [
   {
     name: 'rust-cargo',
     fileNames: ['Cargo.toml', 'cargo.toml'],
-    light: true,
   },
   {
     name: 'rust-cargo-lock',
     fileNames: ['Cargo.lock', 'cargo.lock'],
-    light: true,
   },
   {
     name: 'rust-format',

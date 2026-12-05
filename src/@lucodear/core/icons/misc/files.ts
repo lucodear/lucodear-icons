@@ -99,7 +99,6 @@ export const files: LucodearFileIcon[] = lucodear('misc', [
   {
     name: 'uv-lock',
     fileNames: ['uv.lock'],
-    light: true,
   },
   {
     name: 'workflow',
@@ -114,6 +113,5 @@ export const files: LucodearFileIcon[] = lucodear('misc', [
   {
     name: 'wrangler',
     fileNames: ['wrangler.toml'],
-    light: true,
   },
 ] satisfies LucodearFileIcon[]);

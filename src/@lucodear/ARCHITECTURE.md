@@ -72,3 +72,20 @@ const [fileIcons, folderIcons] = applyLucodearOverrides(
 );
 // #endregion
 ```
+
+### Open folder icons
+
+Upstream no longer keeps `folder-*-open.svg` files: they are generated at build time from the
+closed folder (`npm run generateOpenFolders`). lucodear folders in `icons-lc/` work the same way,
+with two differences (see [`scripts/folders`](./scripts/folders/index.ts)):
+
+- They can be drawn at 32x32 on a 16x16 grid, besides 16x16.
+- Generation is opt-in per icon. A closed folder SVG with an element `id="folder"` (the folder
+  path, or a group holding only that path, which is what Illustrator exports for a layer named
+  `folder`) and an element `id="motive"` gets its open variant generated. A closed folder without
+  `id="folder"` keeps its hand-made `-open` SVG, which must be committed with `git add -f`
+  because generated open variants are git-ignored.
+
+The folder path must be the canonical folder shape for its size. It is compared by geometry, so
+Illustrator and SVGO spellings of the same path are both accepted. `npm run check` validates both
+kinds of folders.

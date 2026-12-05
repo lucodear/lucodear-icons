@@ -13,6 +13,9 @@
 
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+// #region 🍭 » lucode (structure checks for icons-lc)
+import { checkLucodearFolders } from '../../../@lucodear/scripts/folders';
+// #endregion
 import {
   countElements,
   getAttribute,
@@ -161,6 +164,10 @@ export async function check(): Promise<void> {
       validationErrors.push({ file, errors });
     }
   }
+
+  // #region 🍭 » lucode (structure checks for icons-lc)
+  validationErrors.push(...(await checkLucodearFolders()));
+  // #endregion
 
   if (validationErrors.length === 0) {
     console.log(

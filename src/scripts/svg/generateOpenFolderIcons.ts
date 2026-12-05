@@ -11,6 +11,9 @@
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+// #region 🍭 » lucode (open folder generation for icons-lc)
+import { generateLucodearOpenFolders } from '../../@lucodear/scripts/folders';
+// #endregion
 import { getAttribute, replaceAttribute } from '../../core/helpers/svg';
 
 const ICONS_DIR = join(process.cwd(), 'icons');
@@ -133,6 +136,15 @@ async function main() {
       errors++;
     }
   }
+
+  // #region 🍭 » lucode (open folder generation for icons-lc)
+  const lucodear = await generateLucodearOpenFolders();
+  generated += lucodear.generated;
+  errors += lucodear.errors.length;
+  for (const error of lucodear.errors) {
+    console.error(`  Error generating open variant of ${error}`);
+  }
+  // #endregion
 
   console.log(
     `Generated ${generated} open folder icon${generated !== 1 ? 's' : ''}`
